@@ -17,6 +17,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+add_link_options("-Wl,-z,max-page-size=16384")
+
 add_library(envvar SHARED EnvVar.c)
 add_library(pdf2htmlEX-android SHARED pdf2htmlEX.cc CCharGC.h)
 

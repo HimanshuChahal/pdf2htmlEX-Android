@@ -47,6 +47,7 @@ android {
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
 
         externalNativeBuild.cmake.arguments(
+                "-DANDROID_EXT_NATIVE_BUILD_FLAGS=-Wl,-z,max-page-size=16384",
                 '-DANDROID_STL=c++_shared',
                 "-DCMAKE_TOOLCHAIN_FILE=build/conan/android_toolchain.cmake",
                 "-DCMAKE_BUILD_TYPE=Release",
@@ -66,6 +67,11 @@ android {
     externalNativeBuild.cmake {
         path 'CMakeLists.txt'
         version '3.22.1'
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
     ndkVersion '28.1.13356709'
     sourceSets.main.assets.srcDirs += "build/conan/armv8/assets"
