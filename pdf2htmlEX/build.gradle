@@ -73,7 +73,7 @@ android {
             useLegacyPackaging = false
         }
     }
-    ndkVersion '28.1.13356709'
+    ndkVersion '27.0.12077973'
     sourceSets.main.assets.srcDirs += "build/conan/armv8/assets"
     sourceSets.androidTest.assets.srcDirs = [ getProject().parent.getLayout().getProjectDirectory().dir("test/androidTestAssets") ]
 }
